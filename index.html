@@ -359,6 +359,10 @@
             .menu-photos { grid-template-columns: 1fr; }
             .menu-offer { flex-direction: column; align-items: flex-start; }
         }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-amberGlow selection:text-espresso">
@@ -389,7 +393,7 @@
 
                 <!-- Mobile Menu Toggle -->
                 <div class="flex items-center gap-3">
-                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl glass text-amberGlow hover:bg-amberGlow/10 transition" aria-label="Menu">
+                    <button id="mobile-menu-btn" aria-expanded="false" class="md:hidden p-2.5 rounded-xl glass text-amberGlow hover:bg-amberGlow/10 transition" aria-label="Menu">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
@@ -410,8 +414,7 @@
     <section id="accueil" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         <!-- Parallax Background Image -->
         <div id="hero-bg" class="absolute inset-0 z-0 scale-110">
-            <img src="12.webp" alt="Intérieur El Fakahani Coffee Shop"
-                 onerror="this.src='https://placehold.co/1600x900/1c140f/f5b041?text=EL+FAKAHANI+COFFEE+SHOP'"
+            <img src="assets/images/hero.svg" alt="Illustration de l’intérieur chaleureux d’El Fakahani Coffee Shop" fetchpriority="high" decoding="async"
                  class="w-full h-full object-cover object-center">
             <!-- Rich Espresso Gradient Overlays -->
             <div class="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/55 to-espresso"></div>
@@ -484,8 +487,7 @@
             <div class="reveal glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 border border-amberGlow/25 shadow-2xl">
                 <!-- Left Image Side -->
                 <div class="relative min-h-[340px] lg:min-h-full overflow-hidden group">
-                    <img src="2.jpg" alt="Offre du Matin Fall is Here - Brownie fondant et café crème"
-                         onerror="this.src='https://placehold.co/800x800/1c140f/f5b041?text=Fall+is+Here+4+DT'"
+                    <img src="assets/images/morning-duo.svg" alt="Illustration du brownie fondant et du café crème de l’offre du matin" loading="lazy" decoding="async"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-espresso/60"></div>
                     <!-- Floating Price Tag -->
@@ -523,7 +525,7 @@
                         </div>
                     </div>
 
-                    <button onclick="addToCart({ id: 'offer-morning', name: 'Duo Matin (Café Crème + Brownie)', price: 4.0, img: '2.jpg', category: 'Offre Spéciale' })"
+                    <button onclick="addToCart({ id: 'offer-morning', name: 'Duo Matin (Café Crème + Brownie)', price: 4.0, img: 'assets/images/morning-duo.svg', category: 'Offre Spéciale' })"
                             class="w-full sm:w-auto self-start px-8 py-4 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep text-espresso font-bold shadow-lg shadow-amberGlow/25 hover:scale-105 active:scale-95 transition flex items-center justify-center gap-2.5">
                         <i class="fa-solid fa-plus-circle"></i>
                         Ajouter l'Offre (4.00 DT)
@@ -601,8 +603,8 @@
                     </div>
                 </div>
                 <div class="menu-photos">
-                    <figure><img src="5.jpg" alt="Café tiramisu à la cannelle" loading="lazy" style="object-position:50% 38%"></figure>
-                    <figure><img src="4.jpg" alt="Café framboise en couches" loading="lazy" style="object-position:50% 58%"></figure>
+                    <figure><img src="assets/images/coffee-cinnamon.svg" alt="Café tiramisu à la cannelle" loading="lazy" style="object-position:50% 38%"></figure>
+                    <figure><img src="assets/images/coffee-raspberry.svg" alt="Café framboise en couches" loading="lazy" style="object-position:50% 58%"></figure>
                 </div>
                 <aside class="menu-offer">
                     <div>
@@ -724,8 +726,8 @@
                     </div>
                 </div>
                 <div class="menu-photos">
-                    <figure><img src="1.jpg" alt="Tiramisu en boîte" loading="lazy" style="object-position:50% 70%"></figure>
-                    <figure><img src="6.jpg" alt="Meringues roses" loading="lazy" style="object-position:50% 30%"></figure>
+                    <figure><img src="assets/images/tiramisu.svg" alt="Tiramisu en boîte" loading="lazy" style="object-position:50% 70%"></figure>
+                    <figure><img src="assets/images/meringues.svg" alt="Meringues roses" loading="lazy" style="object-position:50% 30%"></figure>
                 </div>
             </div>
 
@@ -776,19 +778,19 @@
                 <h2 class="menu-section-title mt-14">Salé</h2>
                 <div class="menu-dishes">
                     <article class="menu-dish">
-                        <img src="9.jpg" alt="Croissant garni" loading="lazy" style="object-position:50% 55%">
+                        <img src="assets/images/croissant-garni.svg" alt="Croissant garni" loading="lazy" style="object-position:50% 55%">
                         <div><h3>Croissant garni</h3><span class="menu-price">8.5 DT</span></div>
                     </article>
                     <article class="menu-dish">
-                        <img src="3.jpg" alt="Bowl de riz au poulet épicé" loading="lazy" style="object-position:50% 50%">
+                        <img src="assets/images/chicken-bowl.svg" alt="Bowl de riz au poulet épicé" loading="lazy" style="object-position:50% 50%">
                         <div><h3>Bowl poulet épicé</h3><span class="menu-price">15 DT</span></div>
                     </article>
                     <article class="menu-dish">
-                        <img src="7.jpg" alt="Poulet croustillant" loading="lazy" style="object-position:50% 45%">
+                        <img src="assets/images/crispy-chicken.svg" alt="Poulet croustillant" loading="lazy" style="object-position:50% 45%">
                         <div><h3>Poulet croustillant</h3><span class="menu-price">13.5 DT</span></div>
                     </article>
                     <article class="menu-dish">
-                        <img src="8.jpg" alt="Gratin au four" loading="lazy" style="object-position:50% 45%">
+                        <img src="assets/images/gratin.svg" alt="Gratin au four" loading="lazy" style="object-position:50% 45%">
                         <div><h3>Trio croissant</h3><span class="menu-price">22 DT</span></div>
                     </article>
                 </div>
@@ -815,21 +817,21 @@
                     Basé sur <strong class="text-white">99 avis Google</strong> • Coffee, Eatery &amp; Dessert
                 </p>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                    <div class="bg-espresso/60 rounded-2xl p-6 border border-amberGlow/10">
-                    <div class="grid grid-cols-3 gap-3 mb-2">
-                        <div class="glass rounded-2xl p-3 text-center">
-                            <i class="fa-solid fa-leaf text-amberGlow text-lg mb-1"></i>
-                            <p class="text-xs text-amber-50/80 font-medium">Bon goût d'automne</p>
-                        </div>
-                        <div class="glass rounded-2xl p-3 text-center">
-                            <i class="fa-solid fa-heart text-terracotta text-lg mb-1"></i>
-                            <p class="text-xs text-amber-50/80 font-medium">Moment détente</p>
-                        </div>
-                        <div class="glass rounded-2xl p-3 text-center">
-                            <i class="fa-solid fa-mug-saucer text-amberGlow text-lg mb-1"></i>
-                            <p class="text-xs text-amber-50/80 font-medium">Le duo parfait</p>
-                        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
+                    <div class="glass rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-leaf text-amberGlow text-2xl mb-3"></i>
+                        <p class="font-semibold text-amber-50">Bon goût d’automne</p>
+                        <p class="text-xs text-amber-50/65 mt-1">Des pauses gourmandes et réconfortantes.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-heart text-terracotta text-2xl mb-3"></i>
+                        <p class="font-semibold text-amber-50">Moment détente</p>
+                        <p class="text-xs text-amber-50/65 mt-1">Un espace chaleureux pour se retrouver.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-mug-saucer text-amberGlow text-2xl mb-3"></i>
+                        <p class="font-semibold text-amber-50">Le duo parfait</p>
+                        <p class="text-xs text-amber-50/65 mt-1">Café, dessert et plaisir au quotidien.</p>
                     </div>
                 </div>
             </div>
@@ -847,9 +849,9 @@
                         Coffee Shop, Pâtisserie &amp; Eatery en Tunisie. Un espace moderne pensé pour vos pauses café, petits-déjeuners et moments gourmands.
                     </p>
                     <div class="flex gap-3">
-                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <span class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition" aria-label="Compte Instagram à renseigner" title="Compte Instagram à renseigner"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                        <span class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition" aria-label="Compte Facebook à renseigner" title="Compte Facebook à renseigner"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>
+                        <span class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition" aria-label="Compte TikTok à renseigner" title="Compte TikTok à renseigner"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span>
                     </div>
                 </div>
 
@@ -892,37 +894,174 @@
         </div>
     </footer>
 
+
+    <!-- ==================== CART / SELECTION ==================== -->
+    <button id="cart-toggle" type="button" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep px-5 py-3.5 font-bold text-espresso shadow-2xl shadow-black/30 transition hover:scale-105" aria-controls="cart-panel" aria-expanded="false">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span>Ma sélection</span>
+        <span id="cart-count" class="flex h-6 min-w-6 items-center justify-center rounded-full bg-espresso px-1.5 text-xs font-extrabold text-cream">0</span>
+    </button>
+    <section id="cart-panel" class="fixed bottom-24 right-5 z-50 hidden w-[min(92vw,390px)] rounded-3xl border border-amberGlow/30 bg-[#120b07]/95 p-5 text-cream shadow-2xl shadow-black/50 backdrop-blur-xl" aria-labelledby="cart-title" aria-live="polite">
+        <div class="mb-4 flex items-center justify-between gap-3">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-amberGlow">Votre pause gourmande</p>
+                <h2 id="cart-title" class="mt-1 font-serif text-2xl font-bold">Ma sélection</h2>
+            </div>
+            <button id="cart-close" type="button" class="rounded-full p-2 text-amber-50/70 transition hover:bg-amberGlow/10 hover:text-amberGlow" aria-label="Fermer la sélection"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="space-y-3">
+            <p id="cart-empty" class="rounded-2xl border border-dashed border-amberGlow/25 p-4 text-sm text-amber-50/65">Votre sélection est vide. Ajoutez l’offre du matin pour la retrouver ici.</p>
+        </div>
+        <div class="mt-5 border-t border-amberGlow/20 pt-4">
+            <div class="flex items-center justify-between text-sm"><span class="text-amber-50/70">Total indicatif</span><strong id="cart-total" class="font-display text-xl text-amberGlow">0.00 DT</strong></div>
+            <p id="cart-status" class="mt-3 text-xs text-amber-50/65" role="status">Cette sélection ne constitue pas une commande. Confirmez votre choix directement auprès de l’équipe.</p>
+            <button id="cart-clear" type="button" class="mt-3 hidden text-xs font-semibold text-amberGlow underline underline-offset-4 hover:text-cream">Vider la sélection</button>
+        </div>
+    </section>
+
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-    <script>
-        // Mobile Menu Toggle
+        <script>
+        // Mobile navigation
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Parallax Hero Effect
-        const heroBg = document.getElementById('hero-bg');
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            if (scrolled < window.innerHeight && heroBg) {
-                heroBg.style.transform = `translateY(${scrolled * 0.28}px) scale(1.1)`;
-            }
-        }, { passive: true });
-
-        // Scroll Reveal IntersectionObserver
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
             });
-        }, { threshold: 0.12 });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        // Subtle hero parallax (disabled for reduced-motion preferences)
+        const heroBg = document.getElementById('hero-bg');
+        const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+        if (heroBg && !reduceMotion) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY < window.innerHeight) {
+                    heroBg.style.transform = `translateY(${window.scrollY * 0.18}px) scale(1.1)`;
+                }
+            }, { passive: true });
+        }
+
+        // Scroll reveal with a safe fallback for browsers without IntersectionObserver.
+        const revealItems = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !reduceMotion) {
+            const observer = new IntersectionObserver((entries, activeObserver) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        activeObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('visible'));
+        }
+
+        // Functional local selection cart (no payment or order submission is implied).
+        const cart = new Map();
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartPanel = document.getElementById('cart-panel');
+        const cartClose = document.getElementById('cart-close');
+        const cartItems = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotal = document.getElementById('cart-total');
+        const cartClear = document.getElementById('cart-clear');
+        const cartStatus = document.getElementById('cart-status');
+
+        function openCart() {
+            cartPanel?.classList.remove('hidden');
+            cartToggle?.setAttribute('aria-expanded', 'true');
+        }
+        function closeCart() {
+            cartPanel?.classList.add('hidden');
+            cartToggle?.setAttribute('aria-expanded', 'false');
+        }
+        function renderCart() {
+            if (!cartItems || !cartCount || !cartTotal || !cartClear) return;
+            cartItems.replaceChildren();
+            let count = 0;
+            let total = 0;
+
+            if (cart.size === 0) {
+                const empty = document.createElement('p');
+                empty.className = 'rounded-2xl border border-dashed border-amberGlow/25 p-4 text-sm text-amber-50/65';
+                empty.textContent = 'Votre sélection est vide. Ajoutez l’offre du matin pour la retrouver ici.';
+                cartItems.append(empty);
+            } else {
+                cart.forEach(item => {
+                    count += item.quantity;
+                    total += item.price * item.quantity;
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-3 rounded-2xl border border-amberGlow/15 bg-roast/70 p-3';
+
+                    const info = document.createElement('div');
+                    info.className = 'min-w-0';
+                    const name = document.createElement('p');
+                    name.className = 'text-sm font-semibold text-cream';
+                    name.textContent = item.name;
+                    const price = document.createElement('p');
+                    price.className = 'mt-1 text-xs text-amberGlow';
+                    price.textContent = `${item.price.toFixed(2)} DT × ${item.quantity}`;
+                    info.append(name, price);
+
+                    const controls = document.createElement('div');
+                    controls.className = 'flex shrink-0 items-center gap-1';
+                    const minus = document.createElement('button');
+                    minus.type = 'button'; minus.className = 'h-8 w-8 rounded-full border border-amberGlow/30 text-amberGlow hover:bg-amberGlow/10';
+                    minus.textContent = '−'; minus.setAttribute('aria-label', `Retirer une unité de ${item.name}`);
+                    minus.addEventListener('click', () => {
+                        item.quantity -= 1;
+                        if (item.quantity <= 0) cart.delete(item.id);
+                        renderCart();
+                    });
+                    const plus = document.createElement('button');
+                    plus.type = 'button'; plus.className = 'h-8 w-8 rounded-full border border-amberGlow/30 text-amberGlow hover:bg-amberGlow/10';
+                    plus.textContent = '+'; plus.setAttribute('aria-label', `Ajouter une unité de ${item.name}`);
+                    plus.addEventListener('click', () => { item.quantity += 1; renderCart(); });
+                    controls.append(minus, plus);
+                    row.append(info, controls);
+                    cartItems.append(row);
+                });
+            }
+            cartCount.textContent = String(count);
+            cartTotal.textContent = `${total.toFixed(2)} DT`;
+            cartClear.classList.toggle('hidden', cart.size === 0);
+        }
+
+        window.addToCart = function(item) {
+            if (!item || typeof item.id !== 'string' || typeof item.name !== 'string') return;
+            const price = Number(item.price);
+            if (!Number.isFinite(price) || price < 0) return;
+            const existing = cart.get(item.id);
+            if (existing) existing.quantity += 1;
+            else cart.set(item.id, { id: item.id, name: item.name, price, quantity: 1 });
+            renderCart();
+            if (cartStatus) cartStatus.textContent = `${item.name} ajouté à votre sélection. Confirmez votre choix directement auprès de l’équipe.`;
+            openCart();
+        };
+
+        cartToggle?.addEventListener('click', () => {
+            const isOpen = cartPanel && !cartPanel.classList.contains('hidden');
+            if (isOpen) closeCart(); else openCart();
+        });
+        cartClose?.addEventListener('click', closeCart);
+        cartClear?.addEventListener('click', () => {
+            cart.clear();
+            renderCart();
+            if (cartStatus) cartStatus.textContent = 'Votre sélection a été vidée.';
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeCart();
+        });
+        renderCart();
     </script>
 </body>
 </html>
