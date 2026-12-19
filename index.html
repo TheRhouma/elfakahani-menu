@@ -1,145 +1,936 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17100c">
-  <meta name="description" content="Découvrez le menu de Fakahani Coffee Shop : cafés, boissons fraîches, desserts et brunch.">
-  <title>Fakahani Coffee Shop — Notre menu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL FAKAHANI COFFEE SHOP | Coffee, Eatery & Dessert</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#1c120c',
+                        roast: '#2a1a11',
+                        deep: '#120b07',
+                        cream: '#f5e9d6',
+                        muted: '#cdb99f',
+                        amberGlow: '#f0923b',
+                        amberDeep: '#f0923b',
+                        lineAccent: '#7a563b',
+                        terracotta: '#9c4a2d',
+                        botanical: '#2d5a3c',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        display: ['"Outfit"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Café Theme & Animations */
+        body {
+            background-color: #1c120c;
+            color: #f5e9d6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Glowing Arched Neon-Style Logo Effect */
+        .neon-amber {
+            color: #f5e9d6;
+            text-shadow:
+                0 0 8px rgba(240, 146, 59, 0.8),
+                0 0 20px rgba(240, 146, 59, 0.55),
+                0 0 40px rgba(240, 146, 59, 0.4);
+            animation: subtleFlicker 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtleFlicker {
+            0%, 100% {
+                text-shadow: 0 0 8px rgba(240, 146, 59, 0.85), 0 0 22px rgba(240, 146, 59, 0.5), 0 0 42px rgba(240, 146, 59, 0.35);
+            }
+            50% {
+                text-shadow: 0 0 12px rgba(240, 146, 59, 1), 0 0 28px rgba(240, 146, 59, 0.7), 0 0 52px rgba(240, 146, 59, 0.5);
+            }
+        }
+
+        /* Glassmorphism Cards & Nav */
+        .glass {
+            background: rgba(42, 26, 17, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(122, 86, 59, 0.35);
+        }
+
+        .glass-strong {
+            background: rgba(18, 11, 7, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(58, 40, 27, 0.85);
+        }
+
+        /* Arched Sign Decoration */
+        .arch-pill {
+            border-top-left-radius: 9999px;
+            border-top-right-radius: 9999px;
+            border: 1px solid rgba(240, 146, 59, 0.45);
+            background: linear-gradient(180deg, rgba(240, 146, 59, 0.14) 0%, rgba(18, 11, 7, 0.65) 100%);
+        }
+
+        /* Floating Animation */
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatY 5s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Menu Card Hover Zoom & Lift */
+        .menu-card {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(240, 146, 59, 0.65);
+            box-shadow: 0 20px 40px -15px rgba(240, 146, 59, 0.22);
+        }
+        .menu-card img {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .menu-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Cart Badge Pop Animation */
+        @keyframes badgePop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+        .badge-pop {
+            animation: badgePop 0.35s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120b07;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7a563b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f0923b;
+        }
+
+        /* Editorial Classic Menu (elfakahani-menu-main layout) */
+        .menu-section-block {
+            padding: 56px 0 12px;
+            border-top: 1px solid rgba(122, 86, 59, 0.25);
+        }
+        .menu-section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 800;
+            color: #f5e9d6;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .menu-section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(240, 146, 59, 0.55), transparent);
+        }
+        .menu-cols {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 36px 56px;
+        }
+        .menu-group h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 24px;
+            color: #f0923b;
+            margin-bottom: 8px;
+        }
+        .menu-sub {
+            margin: 0 0 8px;
+            font-style: italic;
+            color: #cdb99f;
+            font-size: 14px;
+        }
+        .menu-group ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .menu-group li {
+            padding: 7px 0;
+            transition: transform 0.25s ease;
+        }
+        .menu-group li:hover {
+            transform: translateX(4px);
+        }
+        .menu-line {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .menu-name {
+            font-weight: 600;
+            color: #f5e9d6;
+        }
+        .menu-dots {
+            flex: 1;
+            min-width: 14px;
+            border-bottom: 1px dotted #7a563b;
+        }
+        .menu-price {
+            font-weight: 700;
+            color: #f0923b;
+            white-space: nowrap;
+        }
+        .menu-note {
+            margin: 2px 0 0;
+            padding-right: 40px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #cdb99f;
+        }
+        .menu-photos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 36px;
+        }
+        .menu-photos figure {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid rgba(122, 86, 59, 0.35);
+        }
+        .menu-photos img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .menu-photos figure:hover img {
+            transform: scale(1.05);
+        }
+        .menu-offer {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 24px;
+            border: 1.5px dashed #f0923b;
+            border-radius: 16px;
+            background: rgba(42, 26, 17, 0.55);
+        }
+        .menu-formulas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .menu-formula {
+            background: #2a1a11;
+            border: 1px solid rgba(122, 86, 59, 0.35);
+            border-radius: 16px;
+            padding: 22px 20px;
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+        .menu-formula:hover {
+            transform: translateY(-5px);
+            border-color: rgba(240, 146, 59, 0.65);
+        }
+        .menu-formula h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 24px;
+            color: #f5e9d6;
+        }
+        .menu-formula-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 6px 0 12px;
+            color: #cdb99f;
+            font-style: italic;
+            font-size: 14px;
+        }
+        .menu-formula-head strong {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 800;
+            font-size: 30px;
+            color: #f0923b;
+            font-style: normal;
+        }
+        .menu-formula ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .menu-formula li {
+            margin-bottom: 6px;
+            font-size: 15px;
+            padding-left: 16px;
+            position: relative;
+            color: #f5e9d6;
+        }
+        .menu-formula li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #f0923b;
+        }
+        .menu-dishes {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .menu-dish {
+            background: #2a1a11;
+            border: 1px solid rgba(122, 86, 59, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+        .menu-dish:hover {
+            transform: translateY(-5px);
+            border-color: rgba(240, 146, 59, 0.65);
+        }
+        .menu-dish img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+        .menu-dish div {
+            padding: 12px 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .menu-dish h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 18px;
+            color: #f5e9d6;
+        }
+        @media (max-width: 860px) {
+            .menu-formulas { grid-template-columns: 1fr; }
+            .menu-dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .menu-cols { grid-template-columns: 1fr; }
+            .menu-photos { grid-template-columns: 1fr; }
+            .menu-offer { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
 </head>
-<body>
-  <a class="skip-link" href="#menu">Passer au menu</a>
-  <header class="hero" id="accueil">
-    <div class="hero-shade"></div>
-    <div class="hero-content">
-      <a class="brand" href="#accueil" aria-label="Fakahani, accueil">
-        <span class="brand-mark">F</span>
-        <span><strong>FAKAHANI</strong><small>COFFEE SHOP</small></span>
-      </a>
-      <p class="eyebrow">Un moment à savourer</p>
-      <h1>Le plaisir<br><em>à chaque gorgée.</em></h1>
-      <p class="hero-copy">Cafés soigneusement préparés, boissons fraîches et douceurs gourmandes.</p>
-      <a class="primary-link" href="#menu">Découvrir le menu <span aria-hidden="true">↓</span></a>
-      <p class="opening"><span class="status-dot"></span> Ouvert tous les jours <b>05:00 — 22:00</b></p>
-    </div>
-    <div class="hero-stamp" aria-hidden="true"><span>GOOD</span><strong>MOOD</strong><span>ONLY</span></div>
-  </header>
+<body class="antialiased selection:bg-amberGlow selection:text-espresso">
 
-  <nav class="nav-wrap" aria-label="Navigation du menu">
-    <a class="nav-brand" href="#accueil">FAKAHANI<span>.</span></a>
-    <div class="nav-links">
-      <a href="#cafes">Cafés</a><a href="#fraicheurs">Fraîcheurs</a><a href="#desserts">Desserts</a><a href="#brunch">Brunch & salé</a>
-    </div>
-    <a class="nav-menu" href="#menu">Notre carte <span>↗</span></a>
-  </nav>
+    <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-strong">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amberGlow to-amberDeep flex items-center justify-center shadow-lg shadow-amberGlow/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-mug-hot text-espresso text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold tracking-widest text-lg sm:text-xl neon-amber block leading-none">EL FAKAHANI</span>
+                        <span class="text-[10px] tracking-[0.28em] text-amberGlow/80 uppercase font-medium">Coffee Shop</span>
+                    </div>
+                </a>
 
-  <main id="menu">
-    <section class="intro">
-      <p class="eyebrow">À la carte</p>
-      <h2>Quelque chose<br><em>de délicieux vous attend.</em></h2>
-      <p>Parcourez nos catégories et trouvez votre prochain favori.</p>
-      <label class="search-box">
-        <span aria-hidden="true">⌕</span>
-        <input id="menu-search" type="search" placeholder="Rechercher un produit..." autocomplete="off" aria-label="Rechercher dans le menu">
-        <kbd>⌘ K</kbd>
-      </label>
-      <p class="search-status" id="search-status" aria-live="polite"></p>
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-amber-50/80">
+                    <a href="#accueil" class="hover:text-amberGlow transition-colors">Accueil</a>
+                    <a href="#offre" class="hover:text-amberGlow transition-colors">Offre du Matin</a>
+                    <a href="#menu" class="hover:text-amberGlow transition-colors">Menu</a>
+                    <a href="#avis" class="hover:text-amberGlow transition-colors">Avis</a>
+                    <a href="#horaires" class="hover:text-amberGlow transition-colors">Horaires</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl glass text-amberGlow hover:bg-amberGlow/10 transition" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden glass-strong border-t border-amberGlow/10 px-4 py-4 space-y-2">
+            <a href="#accueil" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-amberGlow/10 hover:text-amberGlow transition">Accueil</a>
+            <a href="#offre" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-amberGlow/10 hover:text-amberGlow transition">Offre du Matin</a>
+            <a href="#menu" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-amberGlow/10 hover:text-amberGlow transition">Menu</a>
+            <a href="#avis" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-amberGlow/10 hover:text-amberGlow transition">Avis</a>
+            <a href="#horaires" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-amberGlow/10 hover:text-amberGlow transition">Horaires</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION WITH PARALLAX ==================== -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Parallax Background Image -->
+        <div id="hero-bg" class="absolute inset-0 z-0 scale-110">
+            <img src="12.webp" alt="Intérieur El Fakahani Coffee Shop"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1600x900/1c140f/f5b041?text=EL+FAKAHANI+COFFEE+SHOP'"
+                 class="w-full h-full object-cover object-center">
+            <!-- Rich Espresso Gradient Overlays -->
+            <div class="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/55 to-espresso"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-espresso/80 via-transparent to-espresso/60"></div>
+        </div>
+
+        <!-- Subtle Ambient Glows -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-amberGlow/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-botanical/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
+            <!-- Google Rating Badge -->
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full glass mb-8 animate-float">
+                <div class="flex text-amberGlow text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="text-sm font-semibold text-white">4.9</span>
+                <span class="text-xs text-amber-100/75">(99 avis) • Coffee, Eatery &amp; Dessert</span>
+            </div>
+
+            <!-- Arched Glowing Header Inspired by the Real Shop Sign -->
+            <div class="inline-block mb-6">
+                <div class="flex items-end justify-center gap-1.5 sm:gap-2.5 mb-2">
+                    <span class="arch-pill px-3 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">E</span>
+                    <span class="arch-pill px-3 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">L</span>
+                    <span class="w-2 sm:w-4"></span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">F</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">A</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">K</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">A</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">H</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">A</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">N</span>
+                    <span class="arch-pill px-2.5 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">I</span>
+                </div>
+                <p class="font-serif italic text-amberGlow text-xl sm:text-2xl tracking-wide mt-2">Coffee Shop &amp; Pâtisserie Artisanale</p>
+            </div>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-amber-50/85 font-light leading-relaxed mb-10">
+                Un lieu chaleureux mêlant lumières dorées, verdure suspendue, cafés de spécialité, desserts gourmands et salés frais préparés chaque jour en Tunisie.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep text-espresso font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-amberGlow/25 hover:scale-105 hover:brightness-110 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-utensils"></i>
+                    Découvrir la Carte
+                </a>
+                <a href="#offre" class="w-full sm:w-auto px-8 py-4 rounded-full glass text-amber-50 font-semibold text-sm sm:text-base hover:border-amberGlow/60 hover:bg-amberGlow/10 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-sun text-amberGlow"></i>
+                    Offre du Matin • 4 DT
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#offre" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-amberGlow/70 hover:text-amberGlow transition animate-bounce" aria-label="Scroll down">
+            <i class="fa-solid fa-chevron-down text-xl"></i>
+        </a>
     </section>
 
-    <section class="menu-section" id="cafes">
-      <div class="section-heading"><div><p class="eyebrow">01 / Chaud ou glacé</p><h2>Nos cafés</h2></div><span class="section-note">La pause parfaite.</span></div>
-      <div class="menu-grid">
-        <article class="menu-card"><h3>Café classique</h3><ul>
-          <li><span>Espresso</span><b>3 DT</b></li><li><span>Americano</span><b>3 DT</b></li><li><span>Capucin</span><b>3.5 DT</b></li><li><span>Café latte</span><b>3.8 DT</b></li><li><span>Cappuccino</span><b>3.8 DT</b></li><li><span>Nescafé</span><b>3.8 DT</b></li><li><span>Café turc</span><b>4.5 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Iced / Hot coffee</h3><ul>
-          <li><span>Vanille</span><b>6 DT</b></li><li><span>Caramel</span><b>6 DT</b></li><li><span>Noisette</span><b>6 DT</b></li><li><span>Iced Americano</span><b>5.5 DT</b></li>
-        </ul><p class="card-note">Iced Americano classique ou caramel.</p></article>
-        <article class="menu-card"><h3>Frappuccino</h3><ul>
-          <li><span>Nutella</span><b>9 DT</b></li><li><span>Oreo</span><b>9 DT</b></li><li><span>Caramel</span><b>9 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Milk-shake</h3><ul>
-          <li><span>Pistache</span><b>9 DT</b></li><li><span>Vanille</span><b>9 DT</b></li><li><span>Fraise</span><b>9 DT</b></li><li><span>Chocolat</span><b>9 DT</b></li><li><span>Caramel</span><b>9 DT</b></li><li><span>Speculoos</span><b>11 DT</b></li><li><span>Nutella</span><b>11 DT</b></li><li><span>Oreo</span><b>11 DT</b></li>
-        </ul></article>
-      </div>
-      <aside class="special-offer"><div><p class="eyebrow">La petite gourmandise</p><h3>Brownie fondant + café crème</h3><p>Une pause douceur à partager.</p></div><strong>4 <small>DT</small></strong></aside>
+    <!-- ==================== SPECIAL MORNING OFFER BANNER ==================== -->
+    <section id="offre" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 border border-amberGlow/25 shadow-2xl">
+                <!-- Left Image Side -->
+                <div class="relative min-h-[340px] lg:min-h-full overflow-hidden group">
+                    <img src="2.jpg" alt="Offre du Matin Fall is Here - Brownie fondant et café crème"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x800/1c140f/f5b041?text=Fall+is+Here+4+DT'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-espresso/60"></div>
+                    <!-- Floating Price Tag -->
+                    <div class="absolute top-6 right-6 bg-gradient-to-br from-amberGlow to-amberDeep text-espresso px-5 py-3 rounded-2xl shadow-2xl rotate-3 animate-float">
+                        <span class="block text-[10px] font-bold uppercase tracking-widest">Seulement</span>
+                        <span class="block font-display font-extrabold text-3xl leading-none">4 DT</span>
+                    </div>
+                </div>
+
+                <!-- Right Content Side -->
+                <div class="p-8 sm:p-12 lg:p-14 flex flex-col justify-center bg-gradient-to-br from-roast/90 to-espresso/95">
+                    <div class="inline-flex items-center gap-2 text-amberGlow text-xs font-bold uppercase tracking-[0.25em] mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                        Offre du Matin • Jusqu'à 10h00
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight mb-4">
+                        Fall is Here <span class="text-amberGlow italic">Morning Duo</span>
+                    </h2>
+                    <p class="text-amber-50/80 text-base sm:text-lg leading-relaxed mb-8">
+                        Un <strong class="text-amberGlow">brownie fondant</strong> au chocolat, un <strong class="text-amberGlow">café crème onctueux</strong>... et toute la douceur d'un moment de détente dans une seule pause.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3 mb-8">
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <i class="fa-solid fa-leaf text-amberGlow text-lg mb-1"></i>
+                            <p class="text-xs text-amber-50/80 font-medium">Bon goût d'automne</p>
+                        </div>
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <i class="fa-solid fa-heart text-terracotta text-lg mb-1"></i>
+                            <p class="text-xs text-amber-50/80 font-medium">Moment détente</p>
+                        </div>
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <i class="fa-solid fa-mug-saucer text-amberGlow text-lg mb-1"></i>
+                            <p class="text-xs text-amber-50/80 font-medium">Le duo parfait</p>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart({ id: 'offer-morning', name: 'Duo Matin (Café Crème + Brownie)', price: 4.0, img: '2.jpg', category: 'Offre Spéciale' })"
+                            class="w-full sm:w-auto self-start px-8 py-4 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep text-espresso font-bold shadow-lg shadow-amberGlow/25 hover:scale-105 active:scale-95 transition flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        Ajouter l'Offre (4.00 DT)
+                    </button>
+                    <p id="cart-status" class="mt-4 text-sm text-amberGlow" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="menu-section" id="fraicheurs">
-      <div class="section-heading"><div><p class="eyebrow">02 / Frais & fruité</p><h2>Fraîcheurs</h2></div><span class="section-note">Un plein de fraîcheur.</span></div>
-      <div class="menu-grid">
-        <article class="menu-card"><h3>Smoothies</h3><ul>
-          <li><span>Havana <small>Mangue, ananas</small></span><b>11 DT</b></li><li><span>Detox <small>Citron, amande, concombre</small></span><b>11 DT</b></li><li><span>Florida <small>Fraise, raisin, banane</small></span><b>11 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Cocktails</h3><ul>
-          <li><span>Summer <small>Pastèque, melon, kiwi</small></span><b>10 DT</b></li><li><span>Piña colada <small>Ananas, noix de coco</small></span><b>10 DT</b></li><li><span>Fruits secs <small>Banane, datte, miel, fruits secs</small></span><b>12 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Jus frais</h3><ul>
-          <li><span>Fraise</span><b>7.5 DT</b></li><li><span>Kiwi</span><b>7.5 DT</b></li><li><span>Lait de poule</span><b>7.5 DT</b></li><li><span>Citron</span><b>5.5 DT</b></li><li><span>Citron amande</span><b>6.5 DT</b></li><li><span>Ananas</span><b>7.5 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Mojitos</h3><ul>
-          <li><span>Original</span><b>8 DT</b></li><li><span>Grenadine</span><b>8 DT</b></li><li><span>Blue</span><b>8 DT</b></li><li><span>Fraise</span><b>8 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Thés</h3><ul>
-          <li><span>Classique</span><b>3 DT</b></li><li><span>Amande</span><b>5 DT</b></li><li><span>Oriental — spécial Arab <small>Théière, fruits secs et brownie</small></span><b>12.5 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Boissons</h3><ul>
-          <li><span>Soda <small>Boga, Fanta, Apla</small></span><b>3 DT</b></li><li><span>Soda premium</span><b>6 DT</b></li><li><span>Eau 1 L</span><b>2.5 DT</b></li><li><span>Eau 0.5 L</span><b>1.5 DT</b></li><li><span>Suppléments divers</span><b>2 DT</b></li>
-        </ul></article>
-      </div>
+    <!-- ==================== INTERACTIVE MENU SECTION (CLASSIC EDITORIAL LAYOUT) ==================== -->
+    <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Heading -->
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-amberGlow text-xs font-bold uppercase tracking-[0.3em]">Notre Carte</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mt-3 mb-4">Le Menu</h2>
+                <p class="text-amber-50/75 text-sm sm:text-base">
+                    Tous les jours · 5h00 – 22h00 · Prix en dinars (DT)
+                </p>
+            </div>
+
+            <!-- Sticky Quick Section Tabs -->
+            <nav class="sticky top-20 z-20 flex flex-wrap items-center justify-center gap-2 py-3 px-4 mb-10 rounded-full glass-strong reveal" aria-label="Sections du menu">
+                <a href="#cafes" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Cafés</a>
+                <a href="#fraicheurs" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Fraîcheurs</a>
+                <a href="#desserts" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Desserts</a>
+                <a href="#brunch" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Brunch &amp; salé</a>
+            </nav>
+
+            <!-- CAFÉS -->
+            <div id="cafes" class="menu-section-block reveal">
+                <h2 class="menu-section-title">Cafés</h2>
+                <div class="menu-cols">
+                    <div class="menu-group">
+                        <h3>Café (classique)</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Espresso</span><span class="menu-dots"></span><span class="menu-price">3</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Americano</span><span class="menu-dots"></span><span class="menu-price">3</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Capucin</span><span class="menu-dots"></span><span class="menu-price">3.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Café latte</span><span class="menu-dots"></span><span class="menu-price">3.8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Cappuccino</span><span class="menu-dots"></span><span class="menu-price">3.8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Nescafé</span><span class="menu-dots"></span><span class="menu-price">3.8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Café turc</span><span class="menu-dots"></span><span class="menu-price">4.5</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Iced coffee / Hot coffee</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Vanille</span><span class="menu-dots"></span><span class="menu-price">6</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Caramel</span><span class="menu-dots"></span><span class="menu-price">6</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Noisette</span><span class="menu-dots"></span><span class="menu-price">6</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Iced Americano</span><span class="menu-dots"></span><span class="menu-price">5.5</span></div><p class="menu-note">Classique ou caramel</p></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Frappuccino</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Nutella</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Oreo</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Caramel</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Milk-shake</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Pistache</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Vanille</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Fraise</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Chocolat</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Caramel</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Speculoos</span><span class="menu-dots"></span><span class="menu-price">11</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Nutella</span><span class="menu-dots"></span><span class="menu-price">11</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Oreo</span><span class="menu-dots"></span><span class="menu-price">11</span></div></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="menu-photos">
+                    <figure><img src="5.jpg" alt="Café tiramisu à la cannelle" loading="lazy" style="object-position:50% 38%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Café tiramisu à la cannelle')"></figure>
+                    <figure><img src="4.jpg" alt="Café framboise en couches" loading="lazy" style="object-position:50% 58%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Café framboise en couches')"></figure>
+                </div>
+                <aside class="menu-offer">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-amberGlow mb-1">Offre d'automne · jusqu'à 10h</p>
+                        <p class="font-serif font-bold text-2xl text-cream">Brownie fondant + café crème</p>
+                    </div>
+                    <strong class="font-serif font-extrabold text-4xl text-amberGlow whitespace-nowrap">4 DT</strong>
+                </aside>
+            </div>
+
+            <!-- FRAÎCHEURS -->
+            <div id="fraicheurs" class="menu-section-block reveal">
+                <h2 class="menu-section-title">Fraîcheurs</h2>
+                <div class="menu-cols">
+                    <div class="menu-group">
+                        <h3>Smoothie</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Havana</span><span class="menu-dots"></span><span class="menu-price">11</span></div><p class="menu-note">Mangue, ananas</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Detox</span><span class="menu-dots"></span><span class="menu-price">11</span></div><p class="menu-note">Citron, amande, concombre</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Florida</span><span class="menu-dots"></span><span class="menu-price">11</span></div><p class="menu-note">Fraise, raisin, banane</p></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Cocktail</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Summer</span><span class="menu-dots"></span><span class="menu-price">10</span></div><p class="menu-note">Pastèque, melon, kiwi</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Piña colada</span><span class="menu-dots"></span><span class="menu-price">10</span></div><p class="menu-note">Ananas, noix de coco</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Fruits secs</span><span class="menu-dots"></span><span class="menu-price">12</span></div><p class="menu-note">Banane, datte, miel, fruits secs</p></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Jus</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Fraise</span><span class="menu-dots"></span><span class="menu-price">7.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Kiwi</span><span class="menu-dots"></span><span class="menu-price">7.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Lait de Poule</span><span class="menu-dots"></span><span class="menu-price">7.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Citron</span><span class="menu-dots"></span><span class="menu-price">5.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Citron Amande</span><span class="menu-dots"></span><span class="menu-price">6.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Ananas</span><span class="menu-dots"></span><span class="menu-price">7.5</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Mojito</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Original</span><span class="menu-dots"></span><span class="menu-price">8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Grenadine</span><span class="menu-dots"></span><span class="menu-price">8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Blue</span><span class="menu-dots"></span><span class="menu-price">8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Fraise</span><span class="menu-dots"></span><span class="menu-price">8</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Thé</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Classique</span><span class="menu-dots"></span><span class="menu-price">3</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Amande</span><span class="menu-dots"></span><span class="menu-price">5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Oriental : spécial Arab</span><span class="menu-dots"></span><span class="menu-price">12.5</span></div><p class="menu-note">Théière servie avec une assiette de fruits secs et un brownie</p></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Boisson</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Soda</span><span class="menu-dots"></span><span class="menu-price">3</span></div><p class="menu-note">Boga / Fanta / Apla</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Soda Premium</span><span class="menu-dots"></span><span class="menu-price">6</span></div><p class="menu-note">Boisson énergisante, etc.</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Eau 1L</span><span class="menu-dots"></span><span class="menu-price">2.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Eau 0.5L</span><span class="menu-dots"></span><span class="menu-price">1.5</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Suppléments divers</span><span class="menu-dots"></span><span class="menu-price">2</span></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESSERTS -->
+            <div id="desserts" class="menu-section-block reveal">
+                <h2 class="menu-section-title">Desserts</h2>
+                <div class="menu-cols">
+                    <div class="menu-group">
+                        <h3>Glace</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Bambino</span><span class="menu-dots"></span><span class="menu-price">6</span></div><p class="menu-note">3 boules au choix, fruits secs, chantilly et nutella</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Fakahani</span><span class="menu-dots"></span><span class="menu-price">9</span></div><p class="menu-note">4 boules au choix, fruits de saison, fruits secs, nutella, chocolat blanc, chantilly</p></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Crêpe et Gaufre</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Nutella / Banane / Fruits secs</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Speculoos / Banane et Fruits secs</span><span class="menu-dots"></span><span class="menu-price">10</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Cheesecake</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Nutella</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Speculoos</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Oreo</span><span class="menu-dots"></span><span class="menu-price">9</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Bubble Cup</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Barbie</span><span class="menu-dots"></span><span class="menu-price">10</span></div><p class="menu-note">2 boules de glace, bonbons, chocolat</p></li>
+                            <li><div class="menu-line"><span class="menu-name">Dubai</span><span class="menu-dots"></span><span class="menu-price">10</span></div><p class="menu-note">Gaufre, fruits secs, salade de fruits, chocolat</p></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Fondant</h3>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Chocolat</span><span class="menu-dots"></span><span class="menu-price">8</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Pistache</span><span class="menu-dots"></span><span class="menu-price">8</span></div></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>Jwejem</h3>
+                        <p class="menu-sub">Un jwejem XL avec tout le meilleur de Fakahani.</p>
+                        <ul>
+                            <li><div class="menu-line"><span class="menu-name">Pistache</span><span class="menu-dots"></span><span class="menu-price">12</span></div></li>
+                            <li><div class="menu-line"><span class="menu-name">Fakahani</span><span class="menu-dots"></span><span class="menu-price">14</span></div></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="menu-photos">
+                    <figure><img src="1.jpg" alt="Tiramisu en boîte" loading="lazy" style="object-position:50% 70%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Tiramisu en boîte')"></figure>
+                    <figure><img src="6.jpg" alt="Meringues roses" loading="lazy" style="object-position:50% 30%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Meringues roses')"></figure>
+                </div>
+            </div>
+
+            <!-- BRUNCH & SALÉ -->
+            <div id="brunch" class="menu-section-block reveal">
+                <h2 class="menu-section-title">Brunch et petit déjeuner</h2>
+                <div class="menu-formulas">
+                    <article class="menu-formula">
+                        <h3>Your happy day</h3>
+                        <div class="menu-formula-head"><span>1 personne</span><strong>8 DT</strong></div>
+                        <ul>
+                            <li>Croissant et pain au chocolat</li>
+                            <li>Café classique au choix</li>
+                            <li>Jus</li>
+                            <li>Eau 0.5L</li>
+                        </ul>
+                    </article>
+                    <article class="menu-formula">
+                        <h3>Healthy breakfast</h3>
+                        <div class="menu-formula-head"><span>1 personne</span><strong>14 DT</strong></div>
+                        <ul>
+                            <li>Mini omelette</li>
+                            <li>Café classique au choix</li>
+                            <li>Œuf au beurre</li>
+                            <li>Assortiments salés et crudités</li>
+                            <li>Pain nature</li>
+                            <li>Detox citron</li>
+                            <li>Eau 0.5L</li>
+                        </ul>
+                    </article>
+                    <article class="menu-formula">
+                        <h3>Brunch Fakahani</h3>
+                        <div class="menu-formula-head"><span>2 personnes</span><strong>20 DT</strong></div>
+                        <ul>
+                            <li>Mini omelette</li>
+                            <li>Mini crêpe</li>
+                            <li>Mini jwejem</li>
+                            <li>2 cafés classiques au choix</li>
+                            <li>Salade de fruits</li>
+                            <li>Assortiments salés et crudités</li>
+                            <li>Pain, nutella, confiture, beurre</li>
+                            <li>2 jus</li>
+                            <li>2 bouteilles d'eau 0.5L</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <h2 class="menu-section-title mt-14">Salé</h2>
+                <div class="menu-dishes">
+                    <article class="menu-dish">
+                        <img src="9.jpg" alt="Croissant garni" loading="lazy" style="object-position:50% 55%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Croissant garni')">
+                        <div><h3>Croissant garni</h3><span class="menu-price">8.5 DT</span></div>
+                    </article>
+                    <article class="menu-dish">
+                        <img src="3.jpg" alt="Bowl de riz au poulet épicé" loading="lazy" style="object-position:50% 50%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Bowl de riz au poulet épicé')">
+                        <div><h3>Bowl poulet épicé</h3><span class="menu-price">15 DT</span></div>
+                    </article>
+                    <article class="menu-dish">
+                        <img src="7.jpg" alt="Poulet croustillant" loading="lazy" style="object-position:50% 45%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Poulet croustillant')">
+                        <div><h3>Poulet croustillant</h3><span class="menu-price">13.5 DT</span></div>
+                    </article>
+                    <article class="menu-dish">
+                        <img src="8.jpg" alt="Gratin au four" loading="lazy" style="object-position:50% 45%" onerror="this.onerror=null;this.src='https://placehold.co/900x600/2a1a11/f5e9d6?text='+encodeURIComponent('Gratin au four')">
+                        <div><h3>Trio croissant</h3><span class="menu-price">22 DT</span></div>
+                    </article>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="menu-section" id="desserts">
-      <div class="section-heading"><div><p class="eyebrow">03 / Pour les gourmands</p><h2>Desserts</h2></div><span class="section-note">Le bonheur en dessert.</span></div>
-      <div class="menu-grid">
-        <article class="menu-card"><h3>Glaces</h3><ul>
-          <li><span>Bambino <small>3 boules au choix, fruits secs, chantilly et Nutella</small></span><b>6 DT</b></li><li><span>Fakahani <small>4 boules, fruits de saison, fruits secs, Nutella, chocolat blanc et chantilly</small></span><b>9 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Crêpes & gaufres</h3><ul>
-          <li><span>Nutella, banane et fruits secs</span><b>9 DT</b></li><li><span>Speculoos, banane et fruits secs</span><b>10 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Cheesecakes</h3><ul>
-          <li><span>Nutella</span><b>9 DT</b></li><li><span>Speculoos</span><b>9 DT</b></li><li><span>Oreo</span><b>9 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Bubble cup</h3><ul>
-          <li><span>Barbie <small>2 boules de glace, bonbons, chocolat</small></span><b>10 DT</b></li><li><span>Dubai <small>Gaufre, fruits secs, salade de fruits, chocolat</small></span><b>10 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Fondants</h3><ul>
-          <li><span>Chocolat</span><b>8 DT</b></li><li><span>Pistache</span><b>8 DT</b></li>
-        </ul></article>
-        <article class="menu-card"><h3>Jwejem XL</h3><p class="card-note">Un jwejem XL avec tout le meilleur de Fakahani.</p><ul>
-          <li><span>Pistache</span><b>12 DT</b></li><li><span>Fakahani</span><b>14 DT</b></li>
-        </ul></article>
-      </div>
+    <!-- ==================== GOOGLE RATING & TESTIMONIALS ==================== -->
+    <section id="avis" class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal glass rounded-3xl p-8 sm:p-12 border border-amberGlow/20 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amberGlow/15 border border-amberGlow/40 text-amberGlow text-2xl mb-5">
+                    <i class="fa-brands fa-google"></i>
+                </div>
+                <h2 class="font-display font-extrabold text-5xl sm:text-6xl text-white mb-2">4.9 <span class="text-amberGlow">★</span></h2>
+                <div class="flex justify-center gap-1.5 text-amberGlow text-xl mb-3">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-amber-50/80 text-base sm:text-lg mb-10">
+                    Basé sur <strong class="text-white">99 avis Google</strong> • Coffee, Eatery &amp; Dessert
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <div class="bg-espresso/60 rounded-2xl p-6 border border-amberGlow/10">
+                    <div class="grid grid-cols-3 gap-3 mb-2">
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <i class="fa-solid fa-leaf text-amberGlow text-lg mb-1"></i>
+                            <p class="text-xs text-amber-50/80 font-medium">Bon goût d'automne</p>
+                        </div>
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <i class="fa-solid fa-heart text-terracotta text-lg mb-1"></i>
+                            <p class="text-xs text-amber-50/80 font-medium">Moment détente</p>
+                        </div>
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <i class="fa-solid fa-mug-saucer text-amberGlow text-lg mb-1"></i>
+                            <p class="text-xs text-amber-50/80 font-medium">Le duo parfait</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="menu-section" id="brunch">
-      <div class="section-heading"><div><p class="eyebrow">04 / Pour bien commencer</p><h2>Brunch & petit-déjeuner</h2></div><span class="section-note">Les matins ont meilleur goût ici.</span></div>
-      <div class="formula-grid">
-        <article class="formula-card"><p class="eyebrow">Pour 1 personne</p><h3>Your happy day</h3><strong>8 <small>DT</small></strong><ul><li>Croissant et pain au chocolat</li><li>Café classique au choix</li><li>Jus</li><li>Eau 0.5 L</li></ul></article>
-        <article class="formula-card featured"><p class="eyebrow">Pour 1 personne</p><h3>Healthy breakfast</h3><strong>14 <small>DT</small></strong><ul><li>Mini omelette</li><li>Café classique au choix</li><li>Œuf au beurre</li><li>Assortiments salés et crudités</li><li>Pain nature</li><li>Detox citron</li><li>Eau 0.5 L</li></ul></article>
-        <article class="formula-card"><p class="eyebrow">Pour 2 personnes</p><h3>Brunch Fakahani</h3><strong>20 <small>DT</small></strong><ul><li>Mini omelette, mini crêpe et mini jwejem</li><li>2 cafés classiques au choix</li><li>Salade de fruits</li><li>Assortiments salés et crudités</li><li>Pain, Nutella, confiture et beurre</li><li>2 jus et 2 eaux 0.5 L</li></ul></article>
-      </div>
-      <div class="salty-heading"><p class="eyebrow">À découvrir</p><h3>Nos incontournables salés</h3><p>Les prix de ces plats restent à confirmer par le coffee shop.</p></div>
-      <div class="menu-grid salty-grid">
-        <article class="menu-card"><h3>Croissant garni</h3><span class="price-pending">Prix à confirmer</span></article>
-        <article class="menu-card"><h3>Bowl poulet épicé</h3><span class="price-pending">Prix à confirmer</span></article>
-        <article class="menu-card"><h3>Poulet croustillant</h3><span class="price-pending">Prix à confirmer</span></article>
-        <article class="menu-card"><h3>Gratin du jour</h3><span class="price-pending">Prix à confirmer</span></article>
-      </div>
-    </section>
-    <p class="no-results" id="no-results" hidden>Aucun produit ne correspond à votre recherche. Essayez un autre mot.</p>
-  </main>
+    <!-- ==================== OPENING HOURS & FOOTER ==================== -->
+    <footer id="horaires" class="pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-amberGlow/15 bg-roast/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-amberGlow/10 reveal">
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="font-display font-extrabold text-2xl tracking-widest neon-amber mb-3">EL FAKAHANI</h3>
+                    <p class="text-sm text-amber-50/70 leading-relaxed mb-4">
+                        Coffee Shop, Pâtisserie &amp; Eatery en Tunisie. Un espace moderne pensé pour vos pauses café, petits-déjeuners et moments gourmands.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-amberGlow hover:bg-amberGlow hover:text-espresso transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
 
-  <footer class="footer">
-    <a class="brand footer-brand" href="#accueil"><span class="brand-mark">F</span><span><strong>FAKAHANI</strong><small>COFFEE SHOP</small></span></a>
-    <p>Un moment à savourer. <span>© <span id="year"></span> Fakahani Coffee Shop</span></p>
-    <a href="#accueil" class="back-top">Retour en haut ↑</a>
-  </footer>
+                <!-- Opening Hours -->
+                <div>
+                    <h4 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-amberGlow"></i> Horaires d'Ouverture
+                    </h4>
+                    <div class="glass rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-amber-50">Lundi – Dimanche</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-botanical/40 text-emerald-300 text-xs font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Ouvert
+                            </span>
+                        </div>
+                        <p class="font-display font-bold text-2xl text-amberGlow">05h00 – 22h00</p>
+                        <p class="text-xs text-amber-50/60 mt-1">Ouvert tous les jours, sans interruption.</p>
+                    </div>
+                </div>
+
+                <!-- Location / Quick Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-amberGlow"></i> Nous Trouver
+                    </h4>
+                    <p class="text-sm text-amber-50/75 mb-4">
+                        El Fakahani Coffee Shop, Tunisie.<br>
+                        Prix affichés en Dinars Tunisiens (DT).
+                    </p>
+                    <a href="#menu" class="inline-flex items-center gap-2 text-sm font-semibold text-amberGlow hover:underline">
+                        Voir le menu complet <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-50/50">
+                <p>&copy; 2026 EL FAKAHANI COFFEE SHOP. Tous droits réservés.</p>
+                <p>Conçu avec passion &amp; caféine en Tunisie.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Parallax Hero Effect
+        const heroBg = document.getElementById('hero-bg');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (scrolled < window.innerHeight && heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.28}px) scale(1.1)`;
+            }
+        }, { passive: true });
+
+        // Scroll Reveal IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // The menu is informational; this confirms the selected offer without pretending to place an order.
+        function addToCart(item) {
+            const status = document.getElementById('cart-status');
+            if (!status) return;
+            status.textContent = `${item.name} sélectionné (${Number(item.price).toFixed(2)} DT). Commandez directement sur place.`;
+        }
+    </script>
 </body>
 </html>
