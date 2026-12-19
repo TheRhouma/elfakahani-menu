@@ -126,17 +126,7 @@
             transform: scale(1.08);
         }
 
-        /* Cart Badge Pop Animation */
-        @keyframes badgePop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.4); }
-            100% { transform: scale(1); }
-        }
-        .badge-pop {
-            animation: badgePop 0.35s ease;
-        }
-
-        /* Custom Scrollbar */
+/* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -503,24 +493,7 @@
             max-width: 100%;
         }
 
-        .cart-panel {
-            width: min(92vw, 390px);
-            max-height: calc(100vh - 7.5rem);
-            max-height: calc(100dvh - 7.5rem);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-        }
-
-        .cart-toggle {
-            max-width: calc(100vw - 1.5rem);
-            min-height: 48px;
-            padding-left: clamp(12px, 4vw, 20px);
-            padding-right: clamp(12px, 4vw, 20px);
-            bottom: max(1rem, env(safe-area-inset-bottom));
-        }
-
-        @media (min-width: 541px) and (max-width: 860px) {
+@media (min-width: 541px) and (max-width: 860px) {
             .menu-formulas {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -712,22 +685,7 @@
                 padding-top: 1.5rem;
             }
 
-            .cart-panel {
-                right: .75rem;
-                bottom: 5rem;
-                width: calc(100vw - 1.5rem);
-                max-width: 390px;
-                max-height: calc(100vh - 6.5rem);
-                max-height: calc(100dvh - 6.5rem);
-                padding: 1rem;
-                border-radius: 1.25rem;
-            }
-
-            .cart-toggle {
-                right: .75rem;
-                bottom: max(.75rem, env(safe-area-inset-bottom));
-            }
-        }
+}
 
         @media (max-width: 380px) {
             .hero-rating-detail {
@@ -929,17 +887,16 @@
                         </div>
                     </div>
 
-                    <button onclick="addToCart({ id: 'offer-morning', name: 'Duo Matin (Café Crème + Brownie)', price: 4.0, img: 'assets/images/morning-duo.svg', category: 'Offre Spéciale' })"
-                            class="w-full sm:w-auto self-start px-8 py-4 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep text-espresso font-bold shadow-lg shadow-amberGlow/25 hover:scale-105 active:scale-95 transition flex items-center justify-center gap-2.5">
-                        <i class="fa-solid fa-plus-circle"></i>
-                        Ajouter l'Offre (4.00 DT)
-                    </button>
+                    <div class="inline-flex items-center gap-3 self-start rounded-full border border-amberGlow/30 bg-amberGlow/10 px-5 py-3 text-sm font-semibold text-amber-50/85">
+                        <i class="fa-solid fa-utensils text-amberGlow" aria-hidden="true"></i>
+                        <span>Disponible sur place — demandez le Duo Matin à notre équipe.</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== INTERACTIVE MENU SECTION (CLASSIC EDITORIAL LAYOUT) ==================== -->
+    <!-- ==================== MENU SECTION (CLASSIC EDITORIAL LAYOUT) ==================== -->
     <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-5xl mx-auto">
             <!-- Section Heading -->
@@ -1299,30 +1256,6 @@
     </footer>
 
 
-    <!-- ==================== CART / SELECTION ==================== -->
-    <button id="cart-toggle" type="button" class="cart-toggle fixed bottom-5 right-5 z-50 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep px-5 py-3.5 font-bold text-espresso shadow-2xl shadow-black/30 transition hover:scale-105" aria-controls="cart-panel" aria-expanded="false">
-        <i class="fa-solid fa-basket-shopping"></i>
-        <span>Ma sélection</span>
-        <span id="cart-count" class="flex h-6 min-w-6 items-center justify-center rounded-full bg-espresso px-1.5 text-xs font-extrabold text-cream">0</span>
-    </button>
-    <section id="cart-panel" class="cart-panel fixed bottom-24 right-5 z-50 hidden w-[min(92vw,390px)] rounded-3xl border border-amberGlow/30 bg-[#120b07]/95 p-5 text-cream shadow-2xl shadow-black/50 backdrop-blur-xl" aria-labelledby="cart-title" aria-live="polite">
-        <div class="mb-4 flex items-center justify-between gap-3">
-            <div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-amberGlow">Votre pause gourmande</p>
-                <h2 id="cart-title" class="mt-1 font-serif text-2xl font-bold">Ma sélection</h2>
-            </div>
-            <button id="cart-close" type="button" class="rounded-full p-2 text-amber-50/70 transition hover:bg-amberGlow/10 hover:text-amberGlow" aria-label="Fermer la sélection"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="cart-items" class="space-y-3">
-            <p id="cart-empty" class="rounded-2xl border border-dashed border-amberGlow/25 p-4 text-sm text-amber-50/65">Votre sélection est vide. Ajoutez l’offre du matin pour la retrouver ici.</p>
-        </div>
-        <div class="mt-5 border-t border-amberGlow/20 pt-4">
-            <div class="flex items-center justify-between text-sm"><span class="text-amber-50/70">Total indicatif</span><strong id="cart-total" class="font-display text-xl text-amberGlow">0.00 DT</strong></div>
-            <p id="cart-status" class="mt-3 text-xs text-amber-50/65" role="status">Cette sélection ne constitue pas une commande. Confirmez votre choix directement auprès de l’équipe.</p>
-            <button id="cart-clear" type="button" class="mt-3 hidden text-xs font-semibold text-amberGlow underline underline-offset-4 hover:text-cream">Vider la sélection</button>
-        </div>
-    </section>
-
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
         <script>
         // Mobile navigation
@@ -1369,103 +1302,6 @@
             revealItems.forEach(item => item.classList.add('visible'));
         }
 
-        // Functional local selection cart (no payment or order submission is implied).
-        const cart = new Map();
-        const cartToggle = document.getElementById('cart-toggle');
-        const cartPanel = document.getElementById('cart-panel');
-        const cartClose = document.getElementById('cart-close');
-        const cartItems = document.getElementById('cart-items');
-        const cartCount = document.getElementById('cart-count');
-        const cartTotal = document.getElementById('cart-total');
-        const cartClear = document.getElementById('cart-clear');
-        const cartStatus = document.getElementById('cart-status');
-
-        function openCart() {
-            cartPanel?.classList.remove('hidden');
-            cartToggle?.setAttribute('aria-expanded', 'true');
-        }
-        function closeCart() {
-            cartPanel?.classList.add('hidden');
-            cartToggle?.setAttribute('aria-expanded', 'false');
-        }
-        function renderCart() {
-            if (!cartItems || !cartCount || !cartTotal || !cartClear) return;
-            cartItems.replaceChildren();
-            let count = 0;
-            let total = 0;
-
-            if (cart.size === 0) {
-                const empty = document.createElement('p');
-                empty.className = 'rounded-2xl border border-dashed border-amberGlow/25 p-4 text-sm text-amber-50/65';
-                empty.textContent = 'Votre sélection est vide. Ajoutez l’offre du matin pour la retrouver ici.';
-                cartItems.append(empty);
-            } else {
-                cart.forEach(item => {
-                    count += item.quantity;
-                    total += item.price * item.quantity;
-                    const row = document.createElement('div');
-                    row.className = 'flex items-center justify-between gap-3 rounded-2xl border border-amberGlow/15 bg-roast/70 p-3';
-
-                    const info = document.createElement('div');
-                    info.className = 'min-w-0';
-                    const name = document.createElement('p');
-                    name.className = 'text-sm font-semibold text-cream';
-                    name.textContent = item.name;
-                    const price = document.createElement('p');
-                    price.className = 'mt-1 text-xs text-amberGlow';
-                    price.textContent = `${item.price.toFixed(2)} DT × ${item.quantity}`;
-                    info.append(name, price);
-
-                    const controls = document.createElement('div');
-                    controls.className = 'flex shrink-0 items-center gap-1';
-                    const minus = document.createElement('button');
-                    minus.type = 'button'; minus.className = 'h-8 w-8 rounded-full border border-amberGlow/30 text-amberGlow hover:bg-amberGlow/10';
-                    minus.textContent = '−'; minus.setAttribute('aria-label', `Retirer une unité de ${item.name}`);
-                    minus.addEventListener('click', () => {
-                        item.quantity -= 1;
-                        if (item.quantity <= 0) cart.delete(item.id);
-                        renderCart();
-                    });
-                    const plus = document.createElement('button');
-                    plus.type = 'button'; plus.className = 'h-8 w-8 rounded-full border border-amberGlow/30 text-amberGlow hover:bg-amberGlow/10';
-                    plus.textContent = '+'; plus.setAttribute('aria-label', `Ajouter une unité de ${item.name}`);
-                    plus.addEventListener('click', () => { item.quantity += 1; renderCart(); });
-                    controls.append(minus, plus);
-                    row.append(info, controls);
-                    cartItems.append(row);
-                });
-            }
-            cartCount.textContent = String(count);
-            cartTotal.textContent = `${total.toFixed(2)} DT`;
-            cartClear.classList.toggle('hidden', cart.size === 0);
-        }
-
-        window.addToCart = function(item) {
-            if (!item || typeof item.id !== 'string' || typeof item.name !== 'string') return;
-            const price = Number(item.price);
-            if (!Number.isFinite(price) || price < 0) return;
-            const existing = cart.get(item.id);
-            if (existing) existing.quantity += 1;
-            else cart.set(item.id, { id: item.id, name: item.name, price, quantity: 1 });
-            renderCart();
-            if (cartStatus) cartStatus.textContent = `${item.name} ajouté à votre sélection. Confirmez votre choix directement auprès de l’équipe.`;
-            openCart();
-        };
-
-        cartToggle?.addEventListener('click', () => {
-            const isOpen = cartPanel && !cartPanel.classList.contains('hidden');
-            if (isOpen) closeCart(); else openCart();
-        });
-        cartClose?.addEventListener('click', closeCart);
-        cartClear?.addEventListener('click', () => {
-            cart.clear();
-            renderCart();
-            if (cartStatus) cartStatus.textContent = 'Votre sélection a été vidée.';
-        });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') closeCart();
-        });
-        renderCart();
     </script>
 </body>
 </html>
