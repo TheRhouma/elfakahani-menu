@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17100c">
+  <meta name="description" content="Découvrez le menu de Fakahani Coffee Shop : cafés, boissons fraîches, desserts et brunch.">
+  <title>Fakahani Coffee Shop — Notre menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Passer au menu</a>
+  <header class="hero" id="accueil">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <a class="brand" href="#accueil" aria-label="Fakahani, accueil">
+        <span class="brand-mark">F</span>
+        <span><strong>FAKAHANI</strong><small>COFFEE SHOP</small></span>
+      </a>
+      <p class="eyebrow">Un moment à savourer</p>
+      <h1>Le plaisir<br><em>à chaque gorgée.</em></h1>
+      <p class="hero-copy">Cafés soigneusement préparés, boissons fraîches et douceurs gourmandes.</p>
+      <a class="primary-link" href="#menu">Découvrir le menu <span aria-hidden="true">↓</span></a>
+      <p class="opening"><span class="status-dot"></span> Ouvert tous les jours <b>05:00 — 22:00</b></p>
+    </div>
+    <div class="hero-stamp" aria-hidden="true"><span>GOOD</span><strong>MOOD</strong><span>ONLY</span></div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="Navigation du menu">
+    <a class="nav-brand" href="#accueil">FAKAHANI<span>.</span></a>
+    <div class="nav-links">
+      <a href="#cafes">Cafés</a><a href="#fraicheurs">Fraîcheurs</a><a href="#desserts">Desserts</a><a href="#brunch">Brunch & salé</a>
+    </div>
+    <a class="nav-menu" href="#menu">Notre carte <span>↗</span></a>
+  </nav>
+
+  <main id="menu">
+    <section class="intro">
+      <p class="eyebrow">À la carte</p>
+      <h2>Quelque chose<br><em>de délicieux vous attend.</em></h2>
+      <p>Parcourez nos catégories et trouvez votre prochain favori.</p>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="menu-search" type="search" placeholder="Rechercher un produit..." autocomplete="off" aria-label="Rechercher dans le menu">
+        <kbd>⌘ K</kbd>
+      </label>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+    </section>
+
+    <section class="menu-section" id="cafes">
+      <div class="section-heading"><div><p class="eyebrow">01 / Chaud ou glacé</p><h2>Nos cafés</h2></div><span class="section-note">La pause parfaite.</span></div>
+      <div class="menu-grid">
+        <article class="menu-card"><h3>Café classique</h3><ul>
+          <li><span>Espresso</span><b>3 DT</b></li><li><span>Americano</span><b>3 DT</b></li><li><span>Capucin</span><b>3.5 DT</b></li><li><span>Café latte</span><b>3.8 DT</b></li><li><span>Cappuccino</span><b>3.8 DT</b></li><li><span>Nescafé</span><b>3.8 DT</b></li><li><span>Café turc</span><b>4.5 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Iced / Hot coffee</h3><ul>
+          <li><span>Vanille</span><b>6 DT</b></li><li><span>Caramel</span><b>6 DT</b></li><li><span>Noisette</span><b>6 DT</b></li><li><span>Iced Americano</span><b>5.5 DT</b></li>
+        </ul><p class="card-note">Iced Americano classique ou caramel.</p></article>
+        <article class="menu-card"><h3>Frappuccino</h3><ul>
+          <li><span>Nutella</span><b>9 DT</b></li><li><span>Oreo</span><b>9 DT</b></li><li><span>Caramel</span><b>9 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Milk-shake</h3><ul>
+          <li><span>Pistache</span><b>9 DT</b></li><li><span>Vanille</span><b>9 DT</b></li><li><span>Fraise</span><b>9 DT</b></li><li><span>Chocolat</span><b>9 DT</b></li><li><span>Caramel</span><b>9 DT</b></li><li><span>Speculoos</span><b>11 DT</b></li><li><span>Nutella</span><b>11 DT</b></li><li><span>Oreo</span><b>11 DT</b></li>
+        </ul></article>
+      </div>
+      <aside class="special-offer"><div><p class="eyebrow">La petite gourmandise</p><h3>Brownie fondant + café crème</h3><p>Une pause douceur à partager.</p></div><strong>4 <small>DT</small></strong></aside>
+    </section>
+
+    <section class="menu-section" id="fraicheurs">
+      <div class="section-heading"><div><p class="eyebrow">02 / Frais & fruité</p><h2>Fraîcheurs</h2></div><span class="section-note">Un plein de fraîcheur.</span></div>
+      <div class="menu-grid">
+        <article class="menu-card"><h3>Smoothies</h3><ul>
+          <li><span>Havana <small>Mangue, ananas</small></span><b>11 DT</b></li><li><span>Detox <small>Citron, amande, concombre</small></span><b>11 DT</b></li><li><span>Florida <small>Fraise, raisin, banane</small></span><b>11 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Cocktails</h3><ul>
+          <li><span>Summer <small>Pastèque, melon, kiwi</small></span><b>10 DT</b></li><li><span>Piña colada <small>Ananas, noix de coco</small></span><b>10 DT</b></li><li><span>Fruits secs <small>Banane, datte, miel, fruits secs</small></span><b>12 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Jus frais</h3><ul>
+          <li><span>Fraise</span><b>7.5 DT</b></li><li><span>Kiwi</span><b>7.5 DT</b></li><li><span>Lait de poule</span><b>7.5 DT</b></li><li><span>Citron</span><b>5.5 DT</b></li><li><span>Citron amande</span><b>6.5 DT</b></li><li><span>Ananas</span><b>7.5 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Mojitos</h3><ul>
+          <li><span>Original</span><b>8 DT</b></li><li><span>Grenadine</span><b>8 DT</b></li><li><span>Blue</span><b>8 DT</b></li><li><span>Fraise</span><b>8 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Thés</h3><ul>
+          <li><span>Classique</span><b>3 DT</b></li><li><span>Amande</span><b>5 DT</b></li><li><span>Oriental — spécial Arab <small>Théière, fruits secs et brownie</small></span><b>12.5 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Boissons</h3><ul>
+          <li><span>Soda <small>Boga, Fanta, Apla</small></span><b>3 DT</b></li><li><span>Soda premium</span><b>6 DT</b></li><li><span>Eau 1 L</span><b>2.5 DT</b></li><li><span>Eau 0.5 L</span><b>1.5 DT</b></li><li><span>Suppléments divers</span><b>2 DT</b></li>
+        </ul></article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="desserts">
+      <div class="section-heading"><div><p class="eyebrow">03 / Pour les gourmands</p><h2>Desserts</h2></div><span class="section-note">Le bonheur en dessert.</span></div>
+      <div class="menu-grid">
+        <article class="menu-card"><h3>Glaces</h3><ul>
+          <li><span>Bambino <small>3 boules au choix, fruits secs, chantilly et Nutella</small></span><b>6 DT</b></li><li><span>Fakahani <small>4 boules, fruits de saison, fruits secs, Nutella, chocolat blanc et chantilly</small></span><b>9 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Crêpes & gaufres</h3><ul>
+          <li><span>Nutella, banane et fruits secs</span><b>9 DT</b></li><li><span>Speculoos, banane et fruits secs</span><b>10 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Cheesecakes</h3><ul>
+          <li><span>Nutella</span><b>9 DT</b></li><li><span>Speculoos</span><b>9 DT</b></li><li><span>Oreo</span><b>9 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Bubble cup</h3><ul>
+          <li><span>Barbie <small>2 boules de glace, bonbons, chocolat</small></span><b>10 DT</b></li><li><span>Dubai <small>Gaufre, fruits secs, salade de fruits, chocolat</small></span><b>10 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Fondants</h3><ul>
+          <li><span>Chocolat</span><b>8 DT</b></li><li><span>Pistache</span><b>8 DT</b></li>
+        </ul></article>
+        <article class="menu-card"><h3>Jwejem XL</h3><p class="card-note">Un jwejem XL avec tout le meilleur de Fakahani.</p><ul>
+          <li><span>Pistache</span><b>12 DT</b></li><li><span>Fakahani</span><b>14 DT</b></li>
+        </ul></article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="brunch">
+      <div class="section-heading"><div><p class="eyebrow">04 / Pour bien commencer</p><h2>Brunch & petit-déjeuner</h2></div><span class="section-note">Les matins ont meilleur goût ici.</span></div>
+      <div class="formula-grid">
+        <article class="formula-card"><p class="eyebrow">Pour 1 personne</p><h3>Your happy day</h3><strong>8 <small>DT</small></strong><ul><li>Croissant et pain au chocolat</li><li>Café classique au choix</li><li>Jus</li><li>Eau 0.5 L</li></ul></article>
+        <article class="formula-card featured"><p class="eyebrow">Pour 1 personne</p><h3>Healthy breakfast</h3><strong>14 <small>DT</small></strong><ul><li>Mini omelette</li><li>Café classique au choix</li><li>Œuf au beurre</li><li>Assortiments salés et crudités</li><li>Pain nature</li><li>Detox citron</li><li>Eau 0.5 L</li></ul></article>
+        <article class="formula-card"><p class="eyebrow">Pour 2 personnes</p><h3>Brunch Fakahani</h3><strong>20 <small>DT</small></strong><ul><li>Mini omelette, mini crêpe et mini jwejem</li><li>2 cafés classiques au choix</li><li>Salade de fruits</li><li>Assortiments salés et crudités</li><li>Pain, Nutella, confiture et beurre</li><li>2 jus et 2 eaux 0.5 L</li></ul></article>
+      </div>
+      <div class="salty-heading"><p class="eyebrow">À découvrir</p><h3>Nos incontournables salés</h3><p>Les prix de ces plats restent à confirmer par le coffee shop.</p></div>
+      <div class="menu-grid salty-grid">
+        <article class="menu-card"><h3>Croissant garni</h3><span class="price-pending">Prix à confirmer</span></article>
+        <article class="menu-card"><h3>Bowl poulet épicé</h3><span class="price-pending">Prix à confirmer</span></article>
+        <article class="menu-card"><h3>Poulet croustillant</h3><span class="price-pending">Prix à confirmer</span></article>
+        <article class="menu-card"><h3>Gratin du jour</h3><span class="price-pending">Prix à confirmer</span></article>
+      </div>
+    </section>
+    <p class="no-results" id="no-results" hidden>Aucun produit ne correspond à votre recherche. Essayez un autre mot.</p>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#accueil"><span class="brand-mark">F</span><span><strong>FAKAHANI</strong><small>COFFEE SHOP</small></span></a>
+    <p>Un moment à savourer. <span>© <span id="year"></span> Fakahani Coffee Shop</span></p>
+    <a href="#accueil" class="back-top">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>
