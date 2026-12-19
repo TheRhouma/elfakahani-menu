@@ -2,7 +2,7 @@
 <html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>EL FAKAHANI COFFEE SHOP | Coffee, Eatery & Dessert</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -363,6 +363,410 @@
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
             .reveal { opacity: 1; transform: none; }
         }
+    
+        /* =========================================================
+           MOBILE / TABLET REFINEMENTS
+           Keep the desktop look while making narrow layouts stable.
+        ========================================================== */
+        html {
+            scroll-padding-top: 6.5rem;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            min-width: 320px;
+            overflow-x: clip;
+        }
+
+        img, svg {
+            max-width: 100%;
+        }
+
+        a, button {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #f0923b;
+            outline-offset: 3px;
+        }
+
+        #accueil, #offre, #menu, #avis, #horaires,
+        #cafes, #fraicheurs, #desserts, #brunch {
+            scroll-margin-top: 6.5rem;
+        }
+
+        .hero-wordmark {
+            width: 100%;
+            max-width: 100%;
+            gap: clamp(1px, .45vw, 6px);
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+        .hero-wordmark .arch-pill {
+            min-width: 0;
+            flex: 0 1 auto;
+            padding: .25em clamp(3px, .85vw, 13px) .18em;
+            font-size: clamp(1.15rem, 7.2vw, 3.75rem);
+            line-height: 1;
+        }
+
+        .hero-wordmark .w-2 {
+            flex: 0 0 clamp(4px, 1.2vw, 16px);
+        }
+
+        .hero-rating {
+            width: fit-content;
+            max-width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            row-gap: .45rem;
+        }
+
+        .hero-rating-detail {
+            min-width: 0;
+            white-space: normal;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .menu-quick-nav {
+            max-width: 100%;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            overscroll-behavior-x: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            border-radius: 1rem;
+        }
+
+        .menu-quick-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .menu-quick-nav a {
+            flex: 0 0 auto;
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .menu-cols, .menu-formulas, .menu-dishes,
+        .menu-group, .menu-formula, .menu-dish {
+            min-width: 0;
+        }
+
+        .menu-line {
+            min-width: 0;
+            gap: 6px;
+        }
+
+        .menu-name {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .menu-dots {
+            min-width: 8px;
+            flex: 1 1 1rem;
+        }
+
+        .menu-price {
+            flex: 0 0 auto;
+        }
+
+        .menu-note {
+            padding-right: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .menu-group li {
+            break-inside: avoid;
+        }
+
+        .menu-formula h3, .menu-dish h3 {
+            overflow-wrap: anywhere;
+        }
+
+        .menu-dish img, .menu-photos img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .cart-panel {
+            width: min(92vw, 390px);
+            max-height: calc(100vh - 7.5rem);
+            max-height: calc(100dvh - 7.5rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+        }
+
+        .cart-toggle {
+            max-width: calc(100vw - 1.5rem);
+            min-height: 48px;
+            padding-left: clamp(12px, 4vw, 20px);
+            padding-right: clamp(12px, 4vw, 20px);
+            bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+
+        @media (min-width: 541px) and (max-width: 860px) {
+            .menu-formulas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu-formula:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .menu-dishes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu-cols {
+                gap: 28px 32px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #accueil {
+                min-height: 100vh;
+                min-height: 100svh;
+                padding-top: 6rem;
+                padding-bottom: 4.5rem;
+            }
+
+            .hero-content {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+
+            .hero-rating {
+                width: 100%;
+                padding: 10px 12px;
+                gap: 8px;
+                border-radius: 18px;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-rating-detail {
+                flex: 1 1 100%;
+                font-size: 11px;
+                line-height: 1.35;
+            }
+
+            .hero-wordmark {
+                gap: 2px;
+            }
+
+            .hero-wordmark .arch-pill {
+                font-size: clamp(1.15rem, 6.5vw, 2.5rem);
+                padding: .28em 3px .2em;
+            }
+
+            .hero-wordmark .w-2 {
+                flex-basis: 5px;
+            }
+
+            #offre, #menu, #avis {
+                padding-top: 3.5rem;
+                padding-bottom: 3.5rem;
+            }
+
+            .morning-image {
+                min-height: 220px;
+                height: 58vw;
+                max-height: 310px;
+            }
+
+            #offre .p-8 {
+                padding: 1.25rem;
+            }
+
+            #offre .grid.grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: .5rem;
+            }
+
+            #offre .grid.grid-cols-3 > div {
+                min-width: 0;
+                padding: .55rem .35rem;
+            }
+
+            #offre .grid.grid-cols-3 p {
+                font-size: 10px;
+                line-height: 1.25;
+                overflow-wrap: anywhere;
+            }
+
+            .menu-quick-nav {
+                top: 5rem;
+                margin-bottom: 1.5rem;
+                padding: .45rem;
+                gap: .35rem;
+            }
+
+            .menu-quick-nav a {
+                padding: .55rem .8rem;
+                font-size: .8rem;
+            }
+
+            .menu-section-block {
+                padding: 2.5rem 0 .5rem;
+            }
+
+            .menu-section-title {
+                font-size: clamp(1.75rem, 7.5vw, 2.35rem);
+                gap: .5rem;
+                margin-bottom: 1.25rem;
+                line-height: 1.12;
+            }
+
+            .menu-cols {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.65rem;
+            }
+
+            .menu-group h3 {
+                font-size: 1.3rem;
+                line-height: 1.2;
+            }
+
+            .menu-group li {
+                padding: .45rem 0;
+            }
+
+            .menu-photos {
+                grid-template-columns: minmax(0, 1fr);
+                gap: .75rem;
+                margin-top: 1.5rem;
+            }
+
+            .menu-photos img {
+                height: clamp(180px, 58vw, 250px);
+            }
+
+            .menu-offer {
+                padding: 1rem;
+                gap: .65rem;
+                align-items: flex-start;
+            }
+
+            .menu-formulas {
+                grid-template-columns: minmax(0, 1fr);
+                gap: .85rem;
+            }
+
+            .menu-formula {
+                padding: 1.1rem;
+            }
+
+            .menu-formula h3 {
+                font-size: 1.35rem;
+                line-height: 1.2;
+            }
+
+            .menu-formula-head strong {
+                font-size: 1.65rem;
+            }
+
+            .menu-dishes {
+                grid-template-columns: minmax(0, 1fr);
+                gap: .85rem;
+            }
+
+            .menu-dish img {
+                height: clamp(180px, 58vw, 240px);
+            }
+
+            #avis .rounded-3xl {
+                padding: 1.25rem;
+            }
+
+            #avis h2 {
+                font-size: clamp(2.5rem, 13vw, 3.5rem);
+                line-height: 1;
+            }
+
+            #horaires {
+                padding-top: 3rem;
+                padding-bottom: 2.5rem;
+            }
+
+            #horaires .grid {
+                gap: 1.75rem;
+                padding-bottom: 2rem;
+            }
+
+            #horaires .pt-8 {
+                padding-top: 1.5rem;
+            }
+
+            .cart-panel {
+                right: .75rem;
+                bottom: 5rem;
+                width: calc(100vw - 1.5rem);
+                max-width: 390px;
+                max-height: calc(100vh - 6.5rem);
+                max-height: calc(100dvh - 6.5rem);
+                padding: 1rem;
+                border-radius: 1.25rem;
+            }
+
+            .cart-toggle {
+                right: .75rem;
+                bottom: max(.75rem, env(safe-area-inset-bottom));
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero-rating-detail {
+                font-size: 10px;
+            }
+
+            .hero-wordmark .arch-pill {
+                font-size: clamp(1.05rem, 6.1vw, 1.45rem);
+                padding-inline: 2px;
+            }
+
+            .menu-section-title {
+                font-size: 1.7rem;
+            }
+
+            .menu-price {
+                font-size: .9rem;
+            }
+
+            #offre .grid.grid-cols-3 p {
+                font-size: 9px;
+            }
+
+            #offre .grid.grid-cols-3 i {
+                font-size: 1rem;
+            }
+        }
+
+        @media (hover: none) {
+            .menu-card:hover, .menu-formula:hover, .menu-dish:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .menu-group li:hover {
+                transform: none;
+            }
+        }
+
     </style>
 </head>
 <body class="antialiased selection:bg-amberGlow selection:text-espresso">
@@ -428,7 +832,7 @@
         <!-- Hero Content -->
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
             <!-- Google Rating Badge -->
-            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full glass mb-8 animate-float">
+            <div class="hero-rating inline-flex items-center gap-2.5 px-5 py-2 rounded-full glass mb-8 animate-float">
                 <div class="flex text-amberGlow text-xs">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -437,12 +841,12 @@
                     <i class="fa-solid fa-star"></i>
                 </div>
                 <span class="text-sm font-semibold text-white">4.9</span>
-                <span class="text-xs text-amber-100/75">(99 avis) • Coffee, Eatery &amp; Dessert</span>
+                <span class="hero-rating-detail text-xs text-amber-100/75">(99 avis) • Coffee, Eatery &amp; Dessert</span>
             </div>
 
             <!-- Arched Glowing Header Inspired by the Real Shop Sign -->
             <div class="inline-block mb-6">
-                <div class="flex items-end justify-center gap-1.5 sm:gap-2.5 mb-2">
+                <div class="hero-wordmark flex items-end justify-center gap-1.5 sm:gap-2.5 mb-2">
                     <span class="arch-pill px-3 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">E</span>
                     <span class="arch-pill px-3 sm:px-4 pt-3 pb-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl neon-amber">L</span>
                     <span class="w-2 sm:w-4"></span>
@@ -486,7 +890,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="reveal glass rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 border border-amberGlow/25 shadow-2xl">
                 <!-- Left Image Side -->
-                <div class="relative min-h-[340px] lg:min-h-full overflow-hidden group">
+                <div class="morning-image relative min-h-[340px] lg:min-h-full overflow-hidden group">
                     <img src="assets/images/morning-duo.svg" alt="Illustration du brownie fondant et du café crème de l’offre du matin" loading="lazy" decoding="async"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-espresso/60"></div>
@@ -548,7 +952,7 @@
             </div>
 
             <!-- Sticky Quick Section Tabs -->
-            <nav class="sticky top-20 z-20 flex flex-wrap items-center justify-center gap-2 py-3 px-4 mb-10 rounded-full glass-strong reveal" aria-label="Sections du menu">
+            <nav class="menu-quick-nav sticky top-20 z-20 flex flex-wrap items-center justify-center gap-2 py-3 px-4 mb-10 rounded-full glass-strong reveal" aria-label="Sections du menu">
                 <a href="#cafes" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Cafés</a>
                 <a href="#fraicheurs" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Fraîcheurs</a>
                 <a href="#desserts" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cream hover:bg-amberGlow hover:text-espresso transition">Desserts</a>
@@ -896,12 +1300,12 @@
 
 
     <!-- ==================== CART / SELECTION ==================== -->
-    <button id="cart-toggle" type="button" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep px-5 py-3.5 font-bold text-espresso shadow-2xl shadow-black/30 transition hover:scale-105" aria-controls="cart-panel" aria-expanded="false">
+    <button id="cart-toggle" type="button" class="cart-toggle fixed bottom-5 right-5 z-50 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amberGlow to-amberDeep px-5 py-3.5 font-bold text-espresso shadow-2xl shadow-black/30 transition hover:scale-105" aria-controls="cart-panel" aria-expanded="false">
         <i class="fa-solid fa-basket-shopping"></i>
         <span>Ma sélection</span>
         <span id="cart-count" class="flex h-6 min-w-6 items-center justify-center rounded-full bg-espresso px-1.5 text-xs font-extrabold text-cream">0</span>
     </button>
-    <section id="cart-panel" class="fixed bottom-24 right-5 z-50 hidden w-[min(92vw,390px)] rounded-3xl border border-amberGlow/30 bg-[#120b07]/95 p-5 text-cream shadow-2xl shadow-black/50 backdrop-blur-xl" aria-labelledby="cart-title" aria-live="polite">
+    <section id="cart-panel" class="cart-panel fixed bottom-24 right-5 z-50 hidden w-[min(92vw,390px)] rounded-3xl border border-amberGlow/30 bg-[#120b07]/95 p-5 text-cream shadow-2xl shadow-black/50 backdrop-blur-xl" aria-labelledby="cart-title" aria-live="polite">
         <div class="mb-4 flex items-center justify-between gap-3">
             <div>
                 <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-amberGlow">Votre pause gourmande</p>
